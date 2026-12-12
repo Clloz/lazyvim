@@ -17,8 +17,8 @@ map("v", "<leader>jj", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { 
 map("v", "<leader>kk", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
 -- macro recording
-vim.keymap.set("n", "q", "<Nop>", { desc = "Disable macro recording on q" })
-vim.keymap.set("n", "Q", "q", { desc = "Record macro with Q" })
+-- vim.keymap.set("n", "q", "<Nop>", { desc = "Disable macro recording on q" })
+-- vim.keymap.set("n", "Q", "q", { desc = "Record macro with Q" })
 
 -- Copy filename and path:line to clipboard
 local wk = require("which-key")
@@ -68,3 +68,38 @@ vim.keymap.set("n", "<leader>ya", function()
 end, {
   desc = "Entire buffer",
 })
+
+-- Native multicursor (Neovim >= 0.13)
+if vim.fn.has("nvim-0.13") == 1 then
+  local map = vim.keymap.set
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+
+  -- Clear multicursors
+  map("n", "<leader>mc", function()
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  end, { desc = "Clear multicursors" })
+
+  -- Add cursors
+  map({ "n", "x" }, "<leader>ma", "zq*", {
+    desc = "Add cursors to matching words",
+  })
+
+  map({ "n", "x" }, "<leader>ms", "zqgn", {
+    desc = "Add cursors to search matches",
+  })
+
+  -- Follow mode
+  map("n", "<leader>mf", "q=", {
+    desc = "Toggle cursor follow",
+  })
+
+  -- Restore previous session
+  map("n", "<leader>mr", "gQ", {
+    desc = "Restore multicursors",
+  })
+
+  -- Insert sequential numbers
+  map("n", "<leader>mi", "g<C-a>", {
+    desc = "Insert sequential numbers",
+  })
+end

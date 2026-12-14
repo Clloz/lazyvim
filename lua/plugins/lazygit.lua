@@ -5,7 +5,7 @@ return {
       {
         "<leader>gg",
         function()
-          Snacks.terminal("lazygit", {
+          Snacks.lazygit({
             cwd = LazyVim.root(),
             win = {
               style = "float",

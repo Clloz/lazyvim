@@ -1,4 +1,7 @@
 -- ~/.config/nvim/lua/plugins/snacks.lua
+local is_wsl = vim.fn.has("wsl") == 1
+local has_win32yank = vim.fn.executable("win32yank.exe") == 1
+
 return {
   {
     "folke/snacks.nvim",
@@ -28,6 +31,14 @@ return {
           width = 0.9, -- 90% 屏幕
           height = 0.9, -- 85% 屏幕
         },
+      },
+      lazygit = {
+        config = is_wsl and has_win32yank and {
+          os = {
+            copyToClipboardCmd = [[printf "%s" {{text}} | win32yank.exe -i --crlf]],
+            readFromClipboardCmd = "win32yank.exe -o --lf",
+          },
+        } or {},
       },
     },
   },
